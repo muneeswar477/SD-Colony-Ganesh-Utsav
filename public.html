@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SD Colony Ganesh Utsav | Public</title>
+    <meta name="description" content="Public page for SD Colony Ganesh Utsav with registration, donors, events, and community details." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="public">
+    <header class="site-header">
+      <nav class="navbar container">
+        <div class="brand">
+          <div class="brand-mark">ॐ</div>
+          <div>
+            <span class="brand-name">SD Colony Ganesh Utsav</span>
+            <small>COMMUNITY FESTIVAL</small>
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#overview" data-i18n-public="home">Home</a>
+          <a href="#funds" data-i18n-public="funds">Funds</a>
+          <a href="#events" data-i18n-public="events">Events</a>
+          <a href="#gallery" data-i18n-public="gallery">Gallery</a>
+          <a href="#committee-members" data-i18n-public="committee">Committee</a>
+        </div>
+
+        <div class="lang-inline">
+          <button type="button" class="lang-pill active" data-lang="en">English</button>
+          <button type="button" class="lang-pill" data-lang="te">తెలుగు</button>
+        </div>
+
+        <button class="back-btn" id="publicLogoutBtn" type="button">Logout</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="overview" class="hero public-hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-grid hero-minimal">
+          <div class="hero-copy hero-brand-copy">
+            <div class="hero-brand-block">
+              <span class="hero-brand-name">SD Colony Ganesh Utsav</span>
+              <small>Community Festival</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section intro">
+        <div class="container intro-grid">
+          <div>
+            <p class="section-tag" data-i18n-public="overview">Community Overview</p>
+            <h2 data-i18n-public="accountability">Open, honest, and joyful celebration for everyone</h2>
+            <p>
+              SD Colony Ganesh Utsav Committee brings families together in faith, devotion, and transparency. Every donation and festival activity remains clear and accountable to the public.
+            </p>
+            <p>
+              ఎస్.డి. కాలనీ గణేశ ఉత్సవ కమిటీ కుటుంబాలను ధర్మం, భక్తి, మరియు పారదర్శకతతో కలుపుతుంది. ప్రతి విరాళం మరియు ఉత్సవ కార్యకలాపం ప్రజలకు స్పష్టంగా అందుబాటులో ఉంటుంది.
+            </p>
+          </div>
+
+          <div class="feature-panel">
+            <div class="feature-item">
+              <span>💰</span>
+              <div>
+                <h3>Funds</h3>
+                <p>Transparent collections and donor activity</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span>📊</span>
+              <div>
+                <h3>Expenditure</h3>
+                <p>Expense breakdown for all festival needs</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span>🤝</span>
+              <div>
+                <h3>Community</h3>
+                <p>Committee updates and clear accountability</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section invitation-section">
+        <div class="container invitation-wrap">
+          <div class="invitation-copy">
+            <p class="section-tag">Invitation</p>
+            <h2>Ganesh Chaturthi 2026 Invitation • Sep 14</h2>
+            <p>
+              Join us on Sep 14 for a joyful celebration of devotion, culture, togetherness, and community service at Suryodaya Colony, Bandlaguda Jagir.
+            </p>
+            <p>
+              గణేష్ చతుర్థి 2026 ఉత్సవంలో మీరంతా స్వాగతం. భక్తి, సంస్కృతి, సహకారం మరియు సంఘ సేవతో కూడిన ఈ వేడుకకు అందరూ హాజరవండి.
+            </p>
+          </div>
+
+          <div class="invitation-image-card">
+            <div class="invitation-badge">Invitation</div>
+            <img src="Sep14.png" alt="Ganesh Chaturthi invitation for Sep 14" class="invitation-image" />
+          </div>
+        </div>
+      </section>
+
+      <section id="funds" class="section section-plain">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-tag" data-i18n-public="financials">Funds Overview</p>
+            <h2>Donation and collection summary</h2>
+          </div>
+
+          <div class="stats-grid">
+            <div class="info-card donor-summary-card" id="totalCollectedCard" tabindex="0" role="button" aria-label="View all donor details">
+              <h3>Total Collected</h3>
+              <strong id="totalCollectedValue">₹0</strong>
+              <p>Across sponsor, family, and community contributions.</p>
+            </div>
+            <div class="info-card expense-summary-card" id="totalExpensesCard" tabindex="0" role="button" aria-label="View all expense details">
+              <h3>Expenses</h3>
+              <strong id="totalExpensesValue">₹0</strong>
+              <p>Used for decorations, food, venue, and cultural events.</p>
+            </div>
+            <div class="info-card">
+              <h3>Balance</h3>
+              <strong id="totalBalanceValue">₹0</strong>
+              <p>Reserved for visarjan, logistics, and next event needs.</p>
+            </div>
+          </div>
+
+          <div class="chart-grid">
+            <div class="chart-panel">
+              <h3>Donation chart</h3>
+              <div class="bars">
+                <div class="bar-row"><span>Platinum</span><div class="bar-track"><div class="bar-fill fill-1" style="width: 92%"></div></div><em>₹15k - ₹20k</em></div>
+                <div class="bar-row"><span>Gold</span><div class="bar-track"><div class="bar-fill fill-2" style="width: 77%"></div></div><em>₹10k - ₹15k</em></div>
+                <div class="bar-row"><span>Silver</span><div class="bar-track"><div class="bar-fill fill-3" style="width: 64%"></div></div><em>₹5k - ₹10k</em></div>
+              </div>
+            </div>
+
+            <div class="chart-panel">
+              <h3>Expenditure split</h3>
+              <div class="pie-wrap">
+                <div class="pie-chart">
+                  <div class="pie-center">₹1.1L</div>
+                </div>
+                <ul class="legend">
+                  <li><span class="dot color-1"></span> Decoration - 30%</li>
+                  <li><span class="dot color-2"></span> Food & Prasad - 25%</li>
+                  <li><span class="dot color-3"></span> Cultural Event - 20%</li>
+                  <li><span class="dot color-4"></span> Logistics - 15%</li>
+                  <li><span class="dot color-5"></span> Other - 10%</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="donor-modal hidden" id="donorModal" aria-hidden="true">
+        <div class="donor-modal-backdrop" data-close-donor-modal></div>
+        <div class="donor-modal-content" role="dialog" aria-modal="true" aria-labelledby="donorModalTitle">
+          <button type="button" class="donor-close" id="closeDonorModalBtn" aria-label="Close donor details">×</button>
+          <div class="donor-modal-header">
+            <p class="section-tag">Donor details</p>
+            <h3 id="donorModalTitle">All donors</h3>
+          </div>
+          <div class="donor-modal-list" id="donorModalList"></div>
+        </div>
+      </div>
+
+      <div class="donor-modal hidden" id="expenseModal" aria-hidden="true">
+        <div class="donor-modal-backdrop" data-close-expense-modal></div>
+        <div class="donor-modal-content" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle">
+          <button type="button" class="donor-close" id="closeExpenseModalBtn" aria-label="Close expense details">×</button>
+          <div class="donor-modal-header">
+            <p class="section-tag">Expense details</p>
+            <h3 id="expenseModalTitle">All expenses</h3>
+          </div>
+          <div class="donor-modal-list" id="expenseModalList"></div>
+        </div>
+      </div>
+
+      <section id="schedule" class="section schedule">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-tag" data-i18n-public="schedule">Event Schedule</p>
+            <h2>Festival timings and activities</h2>
+          </div>
+
+          <div class="schedule-grid">
+            <article class="schedule-item">
+              <span class="time">6:00 AM</span>
+              <h3>Ganesh Sthapana</h3>
+              <p>Morning pooja, aarti, and devotional chanting.</p>
+            </article>
+            <article class="schedule-item">
+              <span class="time">10:00 AM</span>
+              <h3>Bhajan & Cultural Morning</h3>
+              <p>Community singing and cultural performances.</p>
+            </article>
+            <article class="schedule-item">
+              <span class="time">1:00 PM</span>
+              <h3>Community Lunch</h3>
+              <p>Prasad distribution and shared meal for all.</p>
+            </article>
+            <article class="schedule-item">
+              <span class="time">6:30 PM</span>
+              <h3>Evening Aarti</h3>
+              <p>Bhajans, cultural dance, and evening prayers.</p>
+            </article>
+            <article class="schedule-item">
+              <span class="time">Next Day</span>
+              <h3>Visarjan</h3>
+              <p>Final procession and eco-friendly immersion.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="section gallery">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-tag">Gallery</p>
+            <h2>Moments from our celebrations</h2>
+          </div>
+
+          <div class="gallery-grid">
+            <div class="gallery-item tall"></div>
+            <div class="gallery-item"></div>
+            <div class="gallery-item wide"></div>
+            <div class="gallery-item"></div>
+            <div class="gallery-item wide"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="committee-members" class="section committee-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-tag">Committee Members</p>
+            <h2>Leadership and support team</h2>
+          </div>
+
+          <div class="committee-grid" id="committeeList"></div>
+        </div>
+      </section>
+
+      <section id="donation" class="section donation-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-tag" data-i18n-public="donation">Donation Info</p>
+            <h2>How to contribute</h2>
+          </div>
+
+          <div class="donation-grid">
+            <div class="donation-card">
+              <h3>UPI / Digital</h3>
+              <p><strong>UPI ID:</strong> suryodaya.ganesh@upi</p>
+              <p><strong>QR Code:</strong> Scan to donate securely</p>
+            </div>
+            <div class="donation-card">
+              <h3>Bank Details</h3>
+              <p><strong>Account:</strong> Suryodaya Colony Ganesh Utsav Fund</p>
+              <p><strong>Bank:</strong> State Bank of India</p>
+              <p><strong>IFSC:</strong> SBIN0001234</p>
+            </div>
+            <div class="donation-card">
+              <h3>Contribution Rules</h3>
+              <p>All donation records are shown publicly for transparency.</p>
+              <p>Anonymous donations are also accepted with consent.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand footer-brand">
+            <div class="brand-mark">ॐ</div>
+            <div>
+              <span class="brand-name">Suryodaya Colony</span>
+              <small>Ganesh Utsav</small>
+            </div>
+          </div>
+          <p>
+            Festival information, community details, and public updates are shared here for everyone.<br />
+            ఉత్సవ సమాచారం, సమాజ వివరాలు మరియు ప్రజా నవీకరణలు అందరికీ ఇక్కడ అందుబాటులో ఉంటాయి.
+          </p>
+        </div>
+
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li>Phone: +91 98765 43210</li>
+            <li>Email: suryodaya.ganesh@gmail.com</li>
+            <li>Venue: Suryodaya Colony Community Hall</li>
+          </ul>
+        </div>
+
+       
+      </div>
+
+      <div class="container footer-bottom">
+        <p>© <span id="year"></span> Suryodaya Colony Ganesh Utsav Committee.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

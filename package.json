@@ -1,0 +1,15 @@
+{
+  "name": "sd-colony-ganesh-utsav",
+  "version": "1.0.0",
+  "description": "Ganesh Utsav committee website with admin-managed donor and committee data",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.1",
+    "multer": "^2.0.0",
+    "sqlite3": "^5.1.7"
+  }
+}

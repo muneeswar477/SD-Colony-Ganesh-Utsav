@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SD Colony Ganesh Utsav | Admin</title>
+    <meta name="description" content="Admin panel for SD Colony Ganesh Utsav committee management." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="admin">
+    <header class="site-header admin-header">
+      <nav class="navbar container">
+        <div class="brand">
+          <div class="brand-mark">ॐ</div>
+          <div>
+            <span class="brand-name">Admin Dashboard</span>
+            <small>SD Colony</small>
+          </div>
+        </div>
+
+        <div class="admin-nav">
+          <a href="#funds-management" data-i18n-admin="funds">Funds</a>
+          <a href="#expenses-management" data-i18n-admin="expenses">Expenses</a>
+          <a href="#events-management" data-i18n-admin="events">Events</a>
+          <a href="#gallery-management" data-i18n-admin="gallery">Gallery</a>
+          <a href="#settings-management" data-i18n-admin="settings">Settings</a>
+        </div>
+
+        <div class="lang-inline">
+          <button type="button" class="lang-pill active" data-lang="en">EN</button>
+          <button type="button" class="lang-pill" data-lang="te">తెలుగు</button>
+        </div>
+
+        <button class="back-btn" id="adminLogoutBtn" type="button">Logout</button>
+      </nav>
+    </header>
+
+    <main class="admin-main container">
+      <section class="admin-top">
+        <div>
+          <p class="section-tag">Admin access</p>
+          <h2>Festival management dashboard</h2>
+        </div>
+        <div class="admin-status" data-i18n-admin="status">Logged in as Admin</div>
+      </section>
+
+      <section class="admin-summary">
+        <div class="summary-card" id="summaryRegistrationsCard" tabindex="0" role="button" aria-label="View registrations">
+          <span>Registrations</span>
+          <strong id="summaryRegistrations">0</strong>
+        </div>
+        <div class="summary-card" id="summaryDonorsCard" tabindex="0" role="button" aria-label="View donors">
+          <span>Donors</span>
+          <strong id="summaryDonors">0</strong>
+        </div>
+        <div class="summary-card" id="summaryExpensesCard" tabindex="0" role="button" aria-label="View expenses">
+          <span>Expenses</span>
+          <strong id="summaryExpenses">0</strong>
+        </div>
+        <div class="summary-card" id="summaryCollectionsCard" tabindex="0" role="button" aria-label="View collection details">
+          <span>Collections</span>
+          <strong id="summaryCollections">₹0</strong>
+        </div>
+      </section>
+
+      <section class="admin-grid management-grid" id="funds-management">
+        <div class="admin-panel wide-panel">
+          <h3 data-i18n-admin="fundsTitle">Funds Management</h3>
+          <form id="donorForm" class="admin-form">
+            <div class="admin-form-grid">
+              <label>
+                Donor Name
+                <input type="text" name="name" required />
+              </label>
+              <label>
+                Flat Number
+                <input type="text" name="flatNumber" placeholder="A-101" required />
+              </label>
+              <label>
+                Amount
+                <input type="number" name="amount" min="1" required />
+              </label>
+              <label>
+                Purpose
+                <select name="purpose" required>
+                  <option value="">Select donation purpose</option>
+                  <option value="General Funds">General Funds</option>
+                  <option value="Ganesh Idol">Ganesh Idol</option>
+                  <option value="Festival Stage & Decorations">Festival Stage & Decorations</option>
+                  <option value="Community Food & Prasad">Community Food & Prasad</option>
+                  <option value="Aarti and Lighting Support">Aarti and Lighting Support</option>
+                  <option value="Volunteer Support & Festival Kits">Volunteer Support & Festival Kits</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Donation</button>
+          </form>
+          <ul id="donorList" class="list-stack"></ul>
+        </div>
+      </section>
+
+      <section class="admin-grid management-grid" id="committee-management">
+        <div class="admin-panel wide-panel">
+          <h3>Committee Management</h3>
+          <form id="memberForm" class="admin-form">
+            <div class="admin-form-grid">
+              <label>
+                Member Name
+                <input type="text" name="name" required />
+              </label>
+              <label>
+                Role
+                <input type="text" name="role" required />
+              </label>
+              <label>
+                Phone Number
+                <input type="tel" name="phone" placeholder="+91 98765 43210" />
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Committee Member</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Role</th>
+                  <th>Phone</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="memberList"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-grid management-grid" id="expenses-management">
+        <div class="admin-panel wide-panel">
+          <h3 data-i18n-admin="expenseTitle">Expenditure Management</h3>
+          <form id="expenseForm" class="admin-form">
+            <div class="admin-form-grid">
+              <label>
+                Expense Item
+                <input type="text" name="item" placeholder="Decorations" required />
+              </label>
+              <label>
+                Amount
+                <input type="number" name="amount" min="1" required />
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Expense</button>
+          </form>
+          <ul id="expenseList" class="list-stack"></ul>
+        </div>
+      </section>
+
+      <section class="admin-grid management-grid" id="events-management">
+        <div class="admin-panel wide-panel">
+          <h3 data-i18n-admin="eventTitle">Event Management</h3>
+          <form id="eventForm" class="admin-form">
+            <div class="admin-form-grid">
+              <label>
+                Event Name
+                <input type="text" name="name" placeholder="Ganesh Sthapana" required />
+              </label>
+              <label>
+                Date
+                <input type="date" name="date" required />
+              </label>
+              <label>
+                Time
+                <input type="time" name="time" required />
+              </label>
+              <label>
+                Location
+                <input type="text" name="location" placeholder="Community Hall" required />
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Event</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Location</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="eventList"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-grid management-grid" id="gallery-management">
+        <div class="admin-panel wide-panel">
+          <h3 data-i18n-admin="galleryTitle">Gallery Upload</h3>
+          <form id="galleryForm" class="admin-form">
+            <input id="galleryFileInput" type="file" accept="image/*" capture="environment" hidden />
+            <div class="admin-form-grid single-column">
+              <label>
+                Select Image from Device
+                <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                  <button type="button" id="galleryBrowseBtn" class="btn btn-secondary">Choose Image</button>
+                  <span id="galleryFileName" style="color: var(--muted); font-size: 0.9rem;">No file selected</span>
+                </div>
+              </label>
+            </div>
+            <button type="submit" id="gallerySubmitBtn" class="btn btn-primary" disabled>Upload Image</button>
+          </form>
+          <div id="galleryPreview" class="gallery-preview"></div>
+        </div>
+      </section>
+
+      <section class="admin-grid management-grid" id="settings-management">
+        <div class="admin-panel wide-panel">
+          <h3 data-i18n-admin="settingsTitle">Admin Settings</h3>
+          <form id="passwordForm" class="admin-form">
+            <div class="admin-form-grid">
+              <label>
+                Old Password
+                <input type="password" name="oldPassword" required />
+              </label>
+              <label>
+                New Password
+                <input type="password" name="newPassword" required />
+              </label>
+              <label>
+                Confirm Password
+                <input type="password" name="confirmPassword" required />
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Change Password</button>
+          </form>
+          <button type="button" id="clearDataBtn" class="danger-btn clear-all">Clear All Financial Data</button>
+        </div>
+      </section>
+
+      <section class="admin-grid secondary-grid">
+        <div class="admin-panel wide-panel">
+          <h3>Recent Registrations</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Event</th>
+              </tr>
+            </thead>
+            <tbody id="registrationList"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+      <div class="donor-modal hidden" id="registrationDetailModal" aria-hidden="true">
+        <div class="donor-modal-backdrop" data-close-registration-modal></div>
+        <div class="donor-modal-content" role="dialog" aria-modal="true" aria-labelledby="registrationModalTitle">
+          <button type="button" class="donor-close" id="closeRegistrationModalBtn" aria-label="Close registration details">×</button>
+          <div class="donor-modal-header">
+            <p class="section-tag">Registrations</p>
+            <h3 id="registrationModalTitle">All registrations</h3>
+          </div>
+          <div class="donor-modal-list" id="registrationModalList"></div>
+        </div>
+      </div>
+
+      <div class="donor-modal hidden" id="donorDetailModal" aria-hidden="true">
+        <div class="donor-modal-backdrop" data-close-donor-modal></div>
+        <div class="donor-modal-content" role="dialog" aria-modal="true" aria-labelledby="adminDonorModalTitle">
+          <button type="button" class="donor-close" id="closeAdminDonorModalBtn" aria-label="Close donor details">×</button>
+          <div class="donor-modal-header">
+            <p class="section-tag">Donor details</p>
+            <h3 id="adminDonorModalTitle">All donors</h3>
+          </div>
+          <div class="donor-modal-list" id="adminDonorModalList"></div>
+        </div>
+      </div>
+
+      <div class="donor-modal hidden" id="expenseDetailModal" aria-hidden="true">
+        <div class="donor-modal-backdrop" data-close-expense-modal></div>
+        <div class="donor-modal-content" role="dialog" aria-modal="true" aria-labelledby="adminExpenseModalTitle">
+          <button type="button" class="donor-close" id="closeAdminExpenseModalBtn" aria-label="Close expense details">×</button>
+          <div class="donor-modal-header">
+            <p class="section-tag">Expense details</p>
+            <h3 id="adminExpenseModalTitle">All expenses</h3>
+          </div>
+          <div class="donor-modal-list" id="adminExpenseModalList"></div>
+        </div>
+      </div>
+
+    <footer class="admin-footer">
+      <div class="container footer-bottom">
+        <p>Logged in as Admin</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
